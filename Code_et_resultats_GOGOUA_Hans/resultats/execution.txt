@@ -1,0 +1,29 @@
+Graine : 20261207
+Appareil : cuda
+Python : 3.12.10
+torch : 2.6.0+cu124
+numpy : 2.5.4
+Duree totale secondes : 243.383
+Aucun cache de descripteurs/resultats ; poids ImageNet reutilisables ; imports et figures inclus.
+Installation et telechargements exclus. CPU : quatre threads. Six controles numeriques passes.
+Classique : grilles reconstruction periodique448 ; ecrous Gabor224 alignes et covariance par position.
+Grilles : periode saine, autocorrelation par image, mediane de six repetitions et residu normalise MAD.
+Temoin global Gabor18D/8groupes conserve pour les deux categories ; aucune annotation dans les cartes.
+IA : WideResNet50-2 fige, 448px, 1536D ; 128 regions/image ; 160x16 mises a jour de 1024 exemples.
+Perturbations saines synthetiques sigma=.015 ; marge=.5 ; Adam 1e-4/2e-4, penalisation 1e-5.
+Quantiles sains image=.95, pixel=.995, higher ; comparaison stricte > ; IoU et AUROC pixel a224.
+Scores/calibration natifs : IA448, grilles periodiques448 ; Gabor224 et ROI pour ecrous alignes.
+Etude exploratoire : test deja consulte ; choix des methodes informes par les essais archives.
+anomalies.py SHA256 : 83d08c0a98c2491877cefbe355fcd7dd40c08301f3d9ae4a054329229e6a7a55
+run.py SHA256 : 32cb4c8994069517fd7c829de9b34763a9aa204954e1f5b5713bcc395a241a35
+
+Inspection CPU grid/classique : decision et seuil identiques ; ecart score CPU/GPU 0.00000000.
+Inspection CPU grid/ia : decision et seuil identiques ; ecart score CPU/GPU 0.00110269.
+Inspection CPU metal_nut/classique : decision et seuil identiques ; ecart score CPU/GPU 0.00000000.
+Inspection CPU metal_nut/ia : decision et seuil identiques ; ecart score CPU/GPU 0.00087261.
+Deux inspections CPU testees avec image seule, sans dossier MVTec ni masque, modeles sauvegardes recharges.
+Recalcul complet du code extrait du ZIP : 243.383 secondes sur RTX 4050 Laptop GPU ; environnement Python existant, donnees et poids deja telecharges.
+1158 predictions, 12 mesures, 677 partitions et 320 points de courbes identiques aux precedents resultats hors chronometrage.
+Tous les parametres et seuils identiques ; aucun cache de descriptions ou de resultats.
+Figures 7 a 9 du rapport extraites des pages 2 a 4 de figures.pdf ; illustrations 1 a 6 preparees separement.
+Rendu nettoye : aucun README ni ancien exemple analyse_image ; instructions dans le rapport, annexe A page 17.
